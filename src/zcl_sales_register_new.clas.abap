@@ -7,19 +7,17 @@ CLASS zcl_sales_register_new DEFINITION
     INTERFACES if_rap_query_provider.
   PROTECTED SECTION.
   PRIVATE SECTION.
+
 ENDCLASS.
 
-
-
-CLASS zcl_sales_register_new IMPLEMENTATION.
-
+CLASS ZCL_SALES_REGISTER_NEW IMPLEMENTATION.
 
   METHOD if_rap_query_provider~select.
 
     DATA : lv_refdoc TYPE i_accountingdocumentjournal-referencedocument.
 
-    DATA: lt_response TYPE TABLE OF zce_salesregister_summary,
-          ls_response TYPE zce_salesregister_summary.
+    DATA: lt_response TYPE TABLE OF zce_sales_register_new,
+          ls_response TYPE zce_sales_register_new.
 
     " Pagination parameters from request
     DATA(lv_top)    = io_request->get_paging( )->get_page_size( ).
@@ -39,6 +37,7 @@ CLASS zcl_sales_register_new IMPLEMENTATION.
         DATA(lt_filter_cond) = io_request->get_filter( )->get_as_ranges( ).
       CATCH cx_rap_query_filter_no_range INTO DATA(lx_no_sel_option).
     ENDTRY.
+
 
     " Extract filter ranges
     DATA(lr_fkdat) = VALUE #( lt_filter_cond[ name = 'FKDAT' ]-range OPTIONAL ).
@@ -108,13 +107,9 @@ CLASS zcl_sales_register_new IMPLEMENTATION.
       LEFT OUTER JOIN i_salesdocument AS sd1
                ON sd1~salesdocument = dc1~referencesddocument
       LEFT OUTER JOIN i_businesspartner AS h
-               ON h~businesspartner = bp~referencebusinesspartner
-      LEFT OUTER JOIN i_product AS h1
-            ON h1~product = b~product
-       LEFT OUTER JOIN i_deliverydocument AS dc2
-               ON dc2~deliverydocument = t1~referencesddocument
-*       LEFT OUTER JOIN i_businesspartnercustomerdex AS bpc
-*               ON bpc~businesspartner = bp~referencebusinesspartner
+               ON bp~supplier = h~businesspartner
+      LEFT OUTER JOIN I_PRODUCT AS H1
+            ON H1~PRODUCT = b~product
       FIELDS a~billingdocument,
              b~billingdocumentitem,
              a~billingdocumentdate,
@@ -133,10 +128,10 @@ CLASS zcl_sales_register_new IMPLEMENTATION.
              a~incotermsclassification,
              a~customerpaymentterms,
              a~region,
-             a~yy1_notesnarration_bdh AS note,
-             a~yy1_portcode1_bdh AS pcode,
-             a~yy1_shippingbilldate1_bdh AS shbilldt,
-             a~yy1_shippingbillno_bdh AS shbill,
+*             a~yy1_notesnarration_bdh AS note,
+*             a~yy1_portcode1_bdh AS pcode,
+*             a~yy1_shippingbilldate1_bdh AS shbilldt,
+*             a~yy1_shippingbillno_bdh AS shbill,
              a11~customername AS payernm,
              c~customer AS shipto,
              c1~customername AS shiptonm,
@@ -149,7 +144,7 @@ CLASS zcl_sales_register_new IMPLEMENTATION.
              b~salesdocumentitem,
              b~plant,
              b~product,
-             b~materialgroup,
+             b~productgroup,
              b~billingdocumentitemtext,
              b~billingquantity,
              b~billingquantityunit,
@@ -158,7 +153,6 @@ CLASS zcl_sales_register_new IMPLEMENTATION.
              b~profitcenter,
              t1~billtopartyregion,
              t1~plantregion,
-             t1~referencesddocument AS ref,
              b~pricedetnexchangerate,
              g1~in_gstidentificationnumber AS gstin1,
              h~businesspartnername AS mper,
@@ -168,8 +162,7 @@ CLASS zcl_sales_register_new IMPLEMENTATION.
              t2~transid,
              sd1~purchaseorderbycustomer,
              sd1~customerpurchaseorderdate,
-             h1~division AS div,
-             bp~referencebusinesspartner
+             H1~DIVISION as div
        WHERE a~billingdocumentdate IN @lr_fkdat
          AND a~companycode IN @lr_bukrs
          AND a~billingdocumenttype IN @lr_fkart
@@ -195,11 +188,7 @@ CLASS zcl_sales_register_new IMPLEMENTATION.
 
     ENDIF.
 
-    DATA : lv_ins TYPE dmbtr,
-           lv_fre TYPE dmbtr,
-           lv_dis TYPE dmbtr.
-
-    SELECT *
+    SELECT * "#EC CI_NOWHERE
     FROM zei_state
     INTO TABLE @DATA(it_state).
 
@@ -261,10 +250,7 @@ CLASS zcl_sales_register_new IMPLEMENTATION.
       ls_response-currency = ls_inv-transactioncurrency.
       ls_response-kurrf    = ls_inv-accountingexchangerate.
 
-*      if ls_response-currency = 'ZVAL'.
-*      ls_response-netvalue = ls_inv-netamount.
-*      ENDIF.
-
+      ls_response-netvalue = ls_inv-netamount.
       ls_response-tax      = ls_inv-taxamount.
       ls_response-totalvalue = ls_inv-netamount + ls_inv-taxamount.
       ls_response-profitcenter = ls_inv-profitcenter .
@@ -277,18 +263,17 @@ CLASS zcl_sales_register_new IMPLEMENTATION.
       ls_response-customerpaymentterms = ls_inv-customerpaymentterms .
 
 
-      ls_response-pregion = ls_inv-plantregion.
-*      gs_orgaddress-region. "ls_inv-region .
+      ls_response-pregion = gs_orgaddress-region. "ls_inv-region .
 *      ls_response-g
 *      ls_response-sortfield = ls_inv-sortfield .
       ls_response-mper =   ls_inv-mper.
-      ls_response-materialgroup         = ls_inv-materialgroup.
+      ls_response-materialgroup         = ls_inv-productgroup.
 *      ls_response-materialbycustomer    = ls_inv-materialbycustomer.
 
-      ls_response-note = ls_inv-note.
-      ls_response-pcode = ls_inv-pcode.
-      ls_response-shbilldt = ls_inv-shbilldt.
-      ls_response-shbill = ls_inv-shbill.
+*      ls_response-note = ls_inv-note.
+*      ls_response-pcode = ls_inv-pcode.
+*      ls_response-shbilldt = ls_inv-shbilldt.
+*      ls_response-shbill = ls_inv-shbill.
 
       ls_response-shipto = ls_inv-shipto.
       ls_response-shiptonm = ls_inv-shiptonm.
@@ -311,99 +296,81 @@ CLASS zcl_sales_register_new IMPLEMENTATION.
 
         CASE ls_prcd-conditiontype.
 *          WHEN 'PR00'.ZPR0
-          WHEN 'ZVAL'.
-            ls_response-netvalue = ls_response-netvalue + ls_prcd-conditionamount..
-            ls_response-rate = ls_prcd-conditionratevalue.
-
-          WHEN 'ZVAL' OR 'ZJOB' OR 'PPR0' OR 'Pr00'.
-            ls_response-netvalue = ls_response-netvalue + ls_prcd-conditionamount..
+          WHEN 'ZVAL' OR 'ZJOB' OR 'PPR0' .
             ls_response-rate = ls_prcd-conditionratevalue.
           WHEN 'JOCG'.
             ls_response-cgstvalue = ls_prcd-conditionamount.
             ls_response-cgstperc  = ls_prcd-conditionratevalue.
-*            ls_response-cgst_stat = ls_prcd-conditionisforstatistics.
+            ls_response-cgst_stat = ls_prcd-conditionisforstatistics.
           WHEN 'JOSG'.
             ls_response-sgstvalue = ls_prcd-conditionamount.
             ls_response-sgstperc  = ls_prcd-conditionratevalue.
-
-*            ls_response-sgst_stat = ls_prcd-conditionisforstatistics.
+            ls_response-sgst_stat = ls_prcd-conditionisforstatistics.
           WHEN 'JOUG'.
             ls_response-ugstvalue = ls_prcd-conditionamount.
             ls_response-ugstperc = ls_prcd-conditionratevalue.
-*            ls_response-ugst_stat = ls_prcd-conditionisforstatistics.
+            ls_response-ugst_stat = ls_prcd-conditionisforstatistics.
           WHEN 'JOIG'.
             ls_response-igstvalue = ls_prcd-conditionamount.
             ls_response-igstperc = ls_prcd-conditionratevalue.
-*            ls_response-igst_stat = ls_prcd-conditionisforstatistics.
+            ls_response-igst_stat = ls_prcd-conditionisforstatistics.
           WHEN 'JTC1' OR 'JTC2'.
             ls_response-tcsvalue = ls_prcd-conditionamount.
-*            ls_response-jtc_stat = ls_prcd-conditionisforstatistics.
+            ls_response-jtc_stat = ls_prcd-conditionisforstatistics.
           WHEN 'DIFF' OR 'ZROF'.
             ls_response-roundoff = ls_prcd-conditionamount.
-*            ls_response-roundoff_stat = ls_prcd-conditionisforstatistics.
+            ls_response-roundoff_stat = ls_prcd-conditionisforstatistics.
           WHEN 'ZINS'.
-*            ls_response-insurance = ls_prcd-conditionamount.
-            lv_ins = ls_prcd-conditionamount.
-*            ls_response-zins_stat = ls_prcd-conditionisforstatistics.
+            ls_response-insurance = ls_prcd-conditionamount.
+            ls_response-zins_stat = ls_prcd-conditionisforstatistics.
           WHEN 'ZFRE'.
-            lv_fre = ls_prcd-conditionamount.
-*            ls_response-freight = ls_prcd-conditionamount.
-*            ls_response-freight_stat = ls_prcd-conditionisforstatistics.
+            ls_response-freight = ls_prcd-conditionamount.
+            ls_response-freight_stat = ls_prcd-conditionisforstatistics.
           WHEN 'ZDIS' .
-            lv_dis = ls_prcd-conditionamount.
-*            ls_response-discount = ls_prcd-conditionamount.
+            ls_response-discount = ls_prcd-conditionamount.
             ls_response-discount_per = ls_prcd-conditionratevalue.
-*            ls_response-discount_stat = ls_prcd-conditionisforstatistics.
+            ls_response-discount_stat = ls_prcd-conditionisforstatistics.
           WHEN 'ZFOC'.
-*            ls_response-freeofcharge = ls_prcd-conditionamount.
-*            ls_response-freeofcharge_per = ls_prcd-conditionratevalue.
-*            ls_response-foc_stat = ls_prcd-conditionisforstatistics.
+            ls_response-freeofcharge = ls_prcd-conditionamount.
+            ls_response-freeofcharge_per = ls_prcd-conditionratevalue.
+            ls_response-foc_stat = ls_prcd-conditionisforstatistics.
           WHEN 'ZFRD'.
-*            ls_response-freightdiscount = ls_prcd-conditionamount.
-*            ls_response-freightdiscount_per = ls_prcd-conditionratevalue.
-*            ls_response-frt_discount_stat = ls_prcd-conditionisforstatistics.
+            ls_response-freightdiscount = ls_prcd-conditionamount.
+            ls_response-freightdiscount_per = ls_prcd-conditionratevalue.
+            ls_response-frt_discount_stat = ls_prcd-conditionisforstatistics.
           WHEN 'ZPRD'.
-*            ls_response-priceadjustment = ls_prcd-conditionamount.
-*            ls_response-priceadjustment_per = ls_prcd-conditionratevalue.
-*            ls_response-prc_adjust_stat = ls_prcd-conditionisforstatistics.
+            ls_response-priceadjustment = ls_prcd-conditionamount.
+            ls_response-priceadjustment_per = ls_prcd-conditionratevalue.
+            ls_response-prc_adjust_stat = ls_prcd-conditionisforstatistics.
           WHEN 'ZVLD'.
-*            ls_response-valueadjustment = ls_prcd-conditionamount.
-*            ls_response-valueadjustment_per = ls_prcd-conditionratevalue.
-*            ls_response-val_adjust_stat = ls_prcd-conditionisforstatistics.
+            ls_response-valueadjustment = ls_prcd-conditionamount.
+            ls_response-valueadjustment_per = ls_prcd-conditionratevalue.
+            ls_response-val_adjust_stat = ls_prcd-conditionisforstatistics.
         ENDCASE.
-        CLEAR ls_prcd.
+
       ENDLOOP.
 *      ls_response-f1 = ls_response-freight * ls_response-kurrf.
 
-      ls_response-netvalue = ls_response-netvalue + lv_dis + lv_ins + lv_fre.
-*      IF ls_response-currency = 'INR'.
-*        ls_response-i1 = ls_response-insurance * ls_response-kurrf.
-*
-*      ELSE.
-*        CLEAR ls_response-i1.
-*
+*      IF ls_response-currency = 'USD'.
+      ls_response-i1 = ls_response-insurance * ls_response-kurrf.
 *      ENDIF.
-      ls_response-i1 = lv_ins * ls_response-kurrf.
-      ls_response-discount_per = lv_dis * ls_response-kurrf.
-
       IF ls_response-currency = 'USD'.
-        ls_response-i2 = lv_ins.
-        ls_response-disinr = lv_dis.
+        ls_response-i2 = ls_response-insurance.
       ENDIF.
 
 *      IF ls_response-currency = 'USD'.
-      ls_response-fr1 = lv_fre * ls_response-kurrf.
+      ls_response-fr1 = ls_response-freight * ls_response-kurrf.
 *      ENDIF.
       IF ls_response-currency = 'USD'.
-        ls_response-fr2 = lv_fre.
-*        ls_response-freight.
+        ls_response-fr2 = ls_response-freight.
       ENDIF.
 
-*      ls_response-c1 = ls_response-comm * ls_response-kurrf.
 *      IF ls_response-currency = 'USD'.
-*        ls_response-c2 = ls_response-comm.
+      ls_response-c1 = ls_response-comm * ls_response-kurrf.
 *      ENDIF.
-
+      IF ls_response-currency = 'USD'.
+        ls_response-c2 = ls_response-comm.
+      ENDIF.
 
       ls_response-amt_inr = ls_response-kurrf * ls_response-netvalue.
       ls_response-tax_inr = ls_response-tax * ls_response-kurrf.
@@ -427,28 +394,20 @@ CLASS zcl_sales_register_new IMPLEMENTATION.
         ls_response-tax_inr = ls_response-tax_inr * -1.
         ls_response-tot_inr = ls_response-tot_inr * -1.
         ls_response-creditamt = ls_response-creditamt * -1.
-*        ls_response-roundoff_stat = ls_response-roundoff_stat * -1.
+        ls_response-roundoff_stat = ls_response-roundoff_stat * -1.
         ls_response-rate = ls_response-rate * -1.
-        ls_response-i1 = ls_response-i1 * -1.
-        ls_response-i2 = ls_response-i2 * -1.
-        ls_response-fr1 = ls_response-fr1 * -1.
-        ls_response-fr2 = ls_response-fr2 * -1.
-        ls_response-c1 = ls_response-c1 * -1.
-        ls_response-c2 = ls_response-c2 * -1.
-        ls_response-discount_per = ls_response-discount_per * -1.
-        ls_response-disinr = ls_response-disinr * -1.
+
 
       ENDIF.
       APPEND ls_response TO lt_response.
       CLEAR : ls_response,  lv_refdoc . "wa_glcct.
-      CLEAR : lv_dis , lv_ins , lv_fre.
 
     ENDLOOP.
     SORT lt_response BY fkdat ASCENDING.
     DATA lv_total_count TYPE int8.
     lv_total_count = lines( lt_response ).
 
-    DATA lt_paged TYPE TABLE OF zce_salesregister_summary.
+    DATA lt_paged TYPE TABLE OF zce_sales_register_new.
     DATA lv_index TYPE i VALUE 0.
 
     LOOP AT lt_response INTO DATA(ls_row).

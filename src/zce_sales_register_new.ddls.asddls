@@ -3,12 +3,10 @@ query: {
    implementedBy: 'ABAP:ZCL_SALES_REGISTER_NEW'
 }
 }
-
 @UI.headerInfo: { typeName: 'Sales Register' ,
                   typeNamePlural: 'Sales Register' }
 
-
-@EndUserText.label: 'Sales Register'
+@EndUserText.label: 'Projection for sales register'
 define custom entity ZCE_SALES_REGISTER_NEW
 {
 
@@ -30,10 +28,8 @@ define custom entity ZCE_SALES_REGISTER_NEW
                 label              : 'Company Code',
                 position           : 30 }
                 ]
-
-
-
-      @UI.selectionField           : [{position: 10 }]
+                
+   @UI.selectionField           : [{position: 10 }]
       @UI.lineItem                 : [{label: 'Billing Date', position: 10 ,importance: #HIGH }]
       @UI.identification           : [{ position: 10 }]
   key fkdat                        : datum;
@@ -57,7 +53,7 @@ define custom entity ZCE_SALES_REGISTER_NEW
       @UI.lineItem                 : [{label: 'Plant', position: 50 ,importance: #HIGH }]
       @UI.identification           : [{ label: 'Plant', position: 50 }]
   key werks                        : werks_d;
-
+  
       @UI.selectionField           : [{ position: 60 }]
       @UI.lineItem                 : [{label: 'Billing Doc', position: 60 ,importance: #HIGH }]
       @UI.identification           : [{ label: 'Billing Doc', position: 60 }]
@@ -164,7 +160,7 @@ define custom entity ZCE_SALES_REGISTER_NEW
       rate                         : abap.curr(10,2);
 
       @UI.lineItem                 : [{label: 'Net Value', position: 280 ,importance: #HIGH }]
-      @UI.identification           : [{ label: 'Net Value', position: 280 }]
+      @UI.identification           : [{ label: 'Net Valye', position: 280 }]
       @Semantics.amount.currencyCode : 'currency'
       netvalue                     : abap.curr(10,2);
 
@@ -173,15 +169,15 @@ define custom entity ZCE_SALES_REGISTER_NEW
       @Semantics.amount.currencyCode : 'currency'
       tax                          : abap.curr(10,2);
 
-//      @UI.lineItem                 : [{label: 'Insurance  in Doc', position: 300 ,importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Insurance', position: 300 }]
-//      @Semantics.amount.currencyCode : 'currency'
-//      insurance                    : abap.curr(10,2);
+      @UI.lineItem                 : [{label: 'Insurance  in Doc', position: 300 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Insurance', position: 300 }]
+      @Semantics.amount.currencyCode : 'currency'
+      insurance                    : abap.curr(10,2);
 
-//      @UI.lineItem                 : [{label: 'Freight in doc', position: 310 ,importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Freight', position: 310 }]
-//      @Semantics.amount.currencyCode : 'currency'
-//      freight                      : abap.curr(10,2);
+      @UI.lineItem                 : [{label: 'Freight in doc', position: 310 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Freight', position: 310 }]
+      @Semantics.amount.currencyCode : 'currency'
+      freight                      : abap.curr(10,2);
 
       @UI.lineItem                 : [{label: 'Total Value', position: 320 ,importance: #HIGH }]
       @UI.identification           : [{ label: 'Total Value', position: 320 }]
@@ -190,8 +186,7 @@ define custom entity ZCE_SALES_REGISTER_NEW
 
       @UI.lineItem                 : [{label: 'CGST %', position: 330 ,importance: #HIGH }]
       @UI.identification           : [{ label: 'CGST %', position: 330 }]
-//      @Semantics.amount.currencyCode : 'currency'
-       @Semantics.amount.currencyCode : 'companycodecurrency'
+      @Semantics.amount.currencyCode : 'currency'
       cgstperc                     : abap.curr(10,2);
 
       @UI.lineItem                 : [{label: 'CGST Value', position: 340 ,importance: #HIGH }]
@@ -201,8 +196,7 @@ define custom entity ZCE_SALES_REGISTER_NEW
 
       @UI.lineItem                 : [{label: 'SGST %', position: 350 ,importance: #HIGH }]
       @UI.identification           : [{ label: 'SGST %', position: 350 }]
-//      @Semantics.amount.currencyCode : 'currency'
-       @Semantics.amount.currencyCode : 'companycodecurrency'
+      @Semantics.amount.currencyCode : 'currency'
       sgstperc                     : abap.curr(10,2);
 
       @UI.lineItem                 : [{label: 'SGST Value', position: 360 ,importance: #HIGH }]
@@ -213,8 +207,7 @@ define custom entity ZCE_SALES_REGISTER_NEW
 
       @UI.lineItem                 : [{label: 'UGST %', position: 370 ,importance: #HIGH }]
       @UI.identification           : [{ label: 'UGST %', position: 370 }]
-//      @Semantics.amount.currencyCode : 'currency'
-       @Semantics.amount.currencyCode : 'companycodecurrency'
+      @Semantics.amount.currencyCode : 'currency'
       ugstperc                     : abap.curr(10,2);
 
       @UI.lineItem                 : [{label: 'UGST Value', position: 380 ,importance: #HIGH }]
@@ -224,8 +217,7 @@ define custom entity ZCE_SALES_REGISTER_NEW
 
       @UI.lineItem                 : [{label: 'IGST %', position: 390 ,importance: #HIGH }]
       @UI.identification           : [{ label: 'IGST %', position: 390 }]
-//      @Semantics.amount.currencyCode : 'currency'
-       @Semantics.amount.currencyCode : 'companycodecurrency'
+      @Semantics.amount.currencyCode : 'currency'
       igstperc                     : abap.curr(10,2);
 
       @UI.lineItem                 : [{label: 'IGST Value', position: 400 ,importance: #HIGH }]
@@ -246,11 +238,11 @@ define custom entity ZCE_SALES_REGISTER_NEW
       @UI.lineItem                 : [{label: 'Profit center', position: 430 ,importance: #HIGH }]
       @UI.identification           : [{ label: 'Profit center', position: 430 }]
       PROFITCENTER                 : abap.char(20);
-      
+
       @UI.lineItem                 : [{label: 'Cocd Currency', position: 430 ,importance: #HIGH }]
       @UI.identification           : [{ label: 'Cocd Currency', position: 430 }]
       @UI.hidden                   : true
-      companycodecurrency          : waers;  
+      companycodecurrency          : waers;
 
       @UI.lineItem                 : [{label: 'Net Amount in INR', position: 440 ,importance: #HIGH }]
       @UI.identification           : [{ label: 'Net Amount in INR', position: 440 }]
@@ -312,8 +304,8 @@ define custom entity ZCE_SALES_REGISTER_NEW
       sortfield                    : abap.char(50);
 
 
-      @UI.lineItem                 : [{label: 'Credit Limit', position: 850 ,importance: #HIGH }]
-      @UI.identification           : [{ label: 'Credit Limit', position: 850 }]
+      @UI.lineItem                 : [{label: 'Credit amount', position: 850 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Credit amount', position: 850 }]
       @Semantics.amount.currencyCode : 'companycodecurrency'
       creditamt                    : abap.curr(10,2);
 
@@ -345,174 +337,175 @@ define custom entity ZCE_SALES_REGISTER_NEW
       @UI.identification           : [{ label: 'Group BP Name 2', position: 920 }]
       groupbusinesspartnername2    : abap.char(40);
 
-//      @UI.lineItem                 : [{ label: 'Discount in Doc', position: 930, importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Discount in Doc', position: 930 }]
-//      @Semantics.amount.currencyCode : 'currency'
-//      discount                     : abap.curr(16,2);
+      @UI.lineItem                 : [{ label: 'Discount Amount', position: 930, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Discount Amount', position: 930 }]
+      @Semantics.amount.currencyCode : 'currency'
+      discount                     : abap.curr(16,2);
 
-      @UI.lineItem                 : [{ label: 'Discount in INR', position: 940, importance: #HIGH }]
-      @UI.identification           : [{ label: 'Discount in INR', position: 940 }]
-//      @Semantics.amount.currencyCode : 'currency'
-       @Semantics.amount.currencyCode : 'companycodecurrency'
-      discount_per                 : abap.curr(10,2);
+      @UI.lineItem                 : [{ label: 'Discount Percentage', position: 940, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Discount Percentage', position: 940 }]
+      @Semantics.amount.currencyCode : 'currency'
+      discount_per                 : abap.curr(16,2);
 
-//      @UI.lineItem                 : [{ label: 'Free of Charge Amount', position: 950, importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Free of Charge Amount', position: 950 }]
-//      @Semantics.amount.currencyCode : 'currency'
-//      freeofcharge                 : abap.curr(16,2);
-//
-//      @UI.lineItem                 : [{ label: 'Free of Charge Percentage', position: 960, importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Free of Charge Percentage', position: 960 }]
-//      @Semantics.amount.currencyCode : 'currency'
-//      freeofcharge_per             : abap.curr(16,2);
-//
-//      @UI.lineItem                 : [{ label: 'Freight Discount Amount', position: 970, importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Freight Discount Amount', position: 970 }]
-//      @Semantics.amount.currencyCode : 'currency'
-//      freightdiscount              : abap.curr(16,2);
-//
-//      @UI.lineItem                 : [{ label: 'Freight Discount Percentage', position: 980, importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Freight Discount Percentage', position: 980 }]
-//      @Semantics.amount.currencyCode : 'currency'
-//      freightdiscount_per          : abap.curr(16,2);
-//
-//      @UI.lineItem                 : [{ label: 'Price Adjustment Amount', position: 990, importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Price Adjustment Amount', position: 990 }]
-//      @Semantics.amount.currencyCode : 'currency'
-//      priceadjustment              : abap.curr(16,2);
-//
-//      @UI.lineItem                 : [{ label: 'Price Adjustment Percentage', position: 1000, importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Price Adjustment Percentage', position: 1000 }]
-//      @Semantics.amount.currencyCode : 'currency'
-//      priceadjustment_per          : abap.curr(16,2);
-//
-//      @UI.lineItem                 : [{ label: 'Value Adjustment Amount', position: 1010, importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Value Adjustment Amount', position: 1010 }]
-//      @Semantics.amount.currencyCode : 'currency'
-//      valueadjustment              : abap.curr(16,2);
-//
-//      @UI.lineItem                 : [{ label: 'Value Adjustment Percentage', position: 1020, importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Value Adjustment Percentage', position: 1020 }]
-//      @Semantics.amount.currencyCode : 'currency'
-//      valueadjustment_per          : abap.curr(16,2);
-//
-//      @UI.lineItem                 : [{ label: 'Old product id', position: 1030, importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Old product id', position: 1030 }]
-//      productoldid                 : abap.char(20);
+      @UI.lineItem                 : [{ label: 'Free of Charge Amount', position: 950, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Free of Charge Amount', position: 950 }]
+      @Semantics.amount.currencyCode : 'currency'
+      freeofcharge                 : abap.curr(16,2);
 
-//      @UI.lineItem                 : [{label: 'cgst Stat', position: 1040 ,importance: #HIGH }]
-//      @UI.identification           : [{ label: 'cgst Stat', position: 1040 }]
-//      cgst_stat                    : abap.char(1);
-//
-//      @UI.lineItem                 : [{label: 'sgst Stat', position: 1050 ,importance: #HIGH }]
-//      @UI.identification           : [{ label: 'sgst Stat', position: 1050 }]
-//      sgst_stat                    : abap.char(1);
-//
-//      @UI.lineItem                 : [{label: 'ugst Stat', position: 1060 ,importance: #HIGH }]
-//      @UI.identification           : [{ label: 'ugst Stat', position: 1060 }]
-//      ugst_stat                    : abap.char(1);
-//
-//      @UI.lineItem                 : [{label: 'igst Stat', position: 1070 ,importance: #HIGH }]
-//      @UI.identification           : [{ label: 'igst Stat', position: 1070 }]
-//      igst_stat                    : abap.char(1);
-//
-//      @UI.lineItem                 : [{label: 'JTC Stat', position: 1080 ,importance: #HIGH }]
-//      @UI.identification           : [{ label: 'JTC Stat', position: 1080 }]
-//      jtc_stat                     : abap.char(1);
-//
-//      @UI.lineItem                 : [{label: 'Roundoff Stat', position: 1090 ,importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Roundoff Stat', position: 1090 }]
-//      roundoff_stat                : abap.char(1);
-//
-//      @UI.lineItem                 : [{label: 'Insurance Stat', position: 1100 ,importance: #HIGH }]
-//      @UI.identification           : [{ label: 'igst Stat', position: 1100 }]
-//      zins_stat                    : abap.char(1);
-//
-//      @UI.lineItem                 : [{label: 'Freight Stat', position: 1110 ,importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Freight Stat', position: 1110 }]
-//      freight_stat                 : abap.char(1);
+      @UI.lineItem                 : [{ label: 'Free of Charge Percentage', position: 960, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Free of Charge Percentage', position: 960 }]
+      @Semantics.amount.currencyCode : 'currency'
+      freeofcharge_per             : abap.curr(16,2);
 
-//      @UI.lineItem                 : [{label: 'Discount Stat', position: 1120 ,importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Discount Stat', position: 1120 }]
-//      discount_stat                : abap.char(1);
+      @UI.lineItem                 : [{ label: 'Freight Discount Amount', position: 970, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Freight Discount Amount', position: 970 }]
+      @Semantics.amount.currencyCode : 'currency'
+      freightdiscount              : abap.curr(16,2);
 
-//      @UI.lineItem                 : [{label: 'Freeofcharge Stat', position: 1130 ,importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Freeofcharge Stat', position: 1130 }]
-//      foc_stat                     : abap.char(1);
+      @UI.lineItem                 : [{ label: 'Freight Discount Percentage', position: 980, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Freight Discount Percentage', position: 980 }]
+      @Semantics.amount.currencyCode : 'currency'
+      freightdiscount_per          : abap.curr(16,2);
 
-//      @UI.lineItem                 : [{label: 'Frt discount Stat', position: 1140 ,importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Frt discount Stat', position: 1140 }]
-//      frt_discount_stat            : abap.char(1);
+      @UI.lineItem                 : [{ label: 'Price Adjustment Amount', position: 990, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Price Adjustment Amount', position: 990 }]
+      @Semantics.amount.currencyCode : 'currency'
+      priceadjustment              : abap.curr(16,2);
 
-//      @UI.lineItem                 : [{label: 'Price adjust Stat', position: 1150 ,importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Price adjust Stat', position: 1150 }]
-//      prc_adjust_stat              : abap.char(1);
+      @UI.lineItem                 : [{ label: 'Price Adjustment Percentage', position: 1000, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Price Adjustment Percentage', position: 1000 }]
+      @Semantics.amount.currencyCode : 'currency'
+      priceadjustment_per          : abap.curr(16,2);
 
-//      @UI.lineItem                 : [{label: 'Val adjust Stat', position: 1160 ,importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Val adjust Stat', position: 1160 }]
-//      val_adjust_stat              : abap.char(1);
+      @UI.lineItem                 : [{ label: 'Value Adjustment Amount', position: 1010, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Value Adjustment Amount', position: 1010 }]
+      @Semantics.amount.currencyCode : 'currency'
+      valueadjustment              : abap.curr(16,2);
 
-      @UI.lineItem                 : [{ label: 'hsncode', position: 950, importance: #HIGH }]
-      @UI.identification           : [{ label: 'hsncode', position: 950 }]
+      @UI.lineItem                 : [{ label: 'Value Adjustment Percentage', position: 1020, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Value Adjustment Percentage', position: 1020 }]
+      @Semantics.amount.currencyCode : 'currency'
+      valueadjustment_per          : abap.curr(16,2);
+
+      @UI.lineItem                 : [{ label: 'Old product id', position: 1030, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Old product id', position: 1030 }]
+      productoldid                 : abap.char(20);
+
+      @UI.lineItem                 : [{label: 'cgst Stat', position: 1040 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'cgst Stat', position: 1040 }]
+      cgst_stat                    : abap.char(1);
+
+      @UI.lineItem                 : [{label: 'sgst Stat', position: 1050 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'sgst Stat', position: 1050 }]
+      sgst_stat                    : abap.char(1);
+
+      @UI.lineItem                 : [{label: 'ugst Stat', position: 1060 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'ugst Stat', position: 1060 }]
+      ugst_stat                    : abap.char(1);
+
+      @UI.lineItem                 : [{label: 'igst Stat', position: 1070 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'igst Stat', position: 1070 }]
+      igst_stat                    : abap.char(1);
+
+      @UI.lineItem                 : [{label: 'JTC Stat', position: 1080 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'JTC Stat', position: 1080 }]
+      jtc_stat                     : abap.char(1);
+
+      @UI.lineItem                 : [{label: 'Roundoff Stat', position: 1090 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Roundoff Stat', position: 1090 }]
+      roundoff_stat                : abap.char(1);
+
+      @UI.lineItem                 : [{label: 'Insurance Stat', position: 1100 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'igst Stat', position: 1100 }]
+      zins_stat                    : abap.char(1);
+
+      @UI.lineItem                 : [{label: 'Freight Stat', position: 1110 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Freight Stat', position: 1110 }]
+      freight_stat                 : abap.char(1);
+
+      @UI.lineItem                 : [{label: 'Discount Stat', position: 1120 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Discount Stat', position: 1120 }]
+      discount_stat                : abap.char(1);
+
+      @UI.lineItem                 : [{label: 'Freeofcharge Stat', position: 1130 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Freeofcharge Stat', position: 1130 }]
+      foc_stat                     : abap.char(1);
+
+      @UI.lineItem                 : [{label: 'Frt discount Stat', position: 1140 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Frt discount Stat', position: 1140 }]
+      frt_discount_stat            : abap.char(1);
+
+      @UI.lineItem                 : [{label: 'Price adjust Stat', position: 1150 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Price adjust Stat', position: 1150 }]
+      prc_adjust_stat              : abap.char(1);
+
+      @UI.lineItem                 : [{label: 'Val adjust Stat', position: 1160 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Val adjust Stat', position: 1160 }]
+      val_adjust_stat              : abap.char(1);
+
+      @UI.lineItem                 : [{ label: 'hsncode', position: 1170, importance: #HIGH }]
+      @UI.identification           : [{ label: 'hsncode', position: 1170 }]
       //      HSNCODE                      : abap.char(50);
       consumptiontaxctrlcode       : abap.char(50);
 
-      @UI.lineItem                 : [{ label: 'custom_hsn', position: 960, importance: #HIGH }]
-      @UI.identification           : [{ label: 'custom_hsn', position: 960 }]
+      @UI.lineItem                 : [{ label: 'custom_hsn', position: 1180, importance: #HIGH }]
+      @UI.identification           : [{ label: 'custom_hsn', position: 1180 }]
       custom_hsn                   : abap.char(50);
 
-      @UI.lineItem                 : [{ label: 'CI hsn', position: 970, importance: #HIGH }]
-      @UI.identification           : [{ label: 'CI hsn', position: 970 }]
+      @UI.lineItem                 : [{ label: 'CI hsn', position: 1190, importance: #HIGH }]
+      @UI.identification           : [{ label: 'CI hsn', position: 1190 }]
       ci_hsn                       : abap.char(50);
 
-      @UI.lineItem                 : [{ label: 'Marketing Person', position: 980, importance: #HIGH }]
-      @UI.identification           : [{ label: 'Marketing Person', position: 980 }]
+      @UI.lineItem                 : [{ label: 'Marketing Person', position: 1200, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Marketing Person', position: 1200 }]
       mper                         : abap.char(50);
 
-      @UI.lineItem                 : [{ label: 'Shipping Bill No.', position: 990, importance: #HIGH }]
-      @UI.identification           : [{ label: 'Shipping Bill No.', position: 990 }]
+      @UI.lineItem                 : [{ label: 'Shipping Bill No.', position: 1210, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Shipping Bill No.', position: 1210 }]
       SHBILL                       : abap.char(50);
 
-      @UI.lineItem                 : [{ label: 'Shipping Bill Date', position: 1000, importance: #HIGH }]
-      @UI.identification           : [{ label: 'Shipping Bill Date.', position: 1000 }]
+      @UI.lineItem                 : [{ label: 'Shipping Bill Date', position: 1220, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Shipping Bill Date.', position: 1220 }]
       SHBILLDT                     : abap.char(50);
 
-      @UI.lineItem                 : [{ label: 'Port Code', position: 1010, importance: #HIGH }]
-      @UI.identification           : [{ label: 'Port Code', position: 1010 }]
+      @UI.lineItem                 : [{ label: 'Port Code', position: 1230, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Port Code', position: 1230 }]
       PCODE                        : abap.char(50);
 
-      @UI.lineItem                 : [{ label: 'Transporter Name', position: 1020, importance: #HIGH }]
-      @UI.identification           : [{ label: 'Transporter Name', position: 1020 }]
+      @UI.lineItem                 : [{ label: 'Transporter Name', position: 1240, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Transporter Name', position: 1240 }]
       TNAME                        : abap.char(50);
 
-      @UI.lineItem                 : [{ label: 'Vehicle No.', position: 1030, importance: #HIGH }]
-      @UI.identification           : [{ label: 'Vehicle No.', position: 1030 }]
+      @UI.lineItem                 : [{ label: 'Vehicle No.', position: 1250, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Vehicle No.', position: 1250 }]
       VNO                          : abap.char(12);
 
-      @UI.lineItem                 : [{ label: 'Bill to Party Address.', position: 1040, importance: #HIGH }]
-      @UI.identification           : [{ label: 'Bill to Party Address.', position: 1040 }]
+      @UI.lineItem                 : [{ label: 'Bill to Party Address.', position: 1260, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Bill to Party Address.', position: 1260 }]
       BILLPADD                     : abap.char(70);
 
-      @UI.lineItem                 : [{ label: 'Cust. Region.', position: 1050, importance: #HIGH }]
-      @UI.identification           : [{ label: 'Cust. Region.', position: 1050 }]
+      @UI.lineItem                 : [{ label: 'Cust. Region.', position: 1270, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Cust. Region.', position: 1270 }]
       CUSTR                        : abap.char(50);
 
-//      @UI.lineItem                 : [{ label: 'Freight', position: 1060, importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Freight.', position: 1060 }]
-//      frg                          : abap.char(50);
+      @UI.lineItem                 : [{ label: 'Freight', position: 1280, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Freight.', position: 1280 }]
+      frg                          : abap.char(50);
 
+      @UI.lineItem                 : [{ label: 'Commission in Doc', position: 1290, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Commission.', position: 1290 }]
+      comm                         : abap.char(50);
 
-      @UI.lineItem                 : [{ label: 'Cust. Ref..', position: 1090, importance: #HIGH }]
-      @UI.identification           : [{ label: 'Cust. Ref..', position: 1090 }]
+      @UI.lineItem                 : [{ label: 'Cust. Ref..', position: 1300, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Cust. Ref..', position: 1300 }]
       CUSTref                      : abap.char(50);
 
-      @UI.lineItem                 : [{ label: 'Cust.Ref.Date.', position: 1100, importance: #HIGH }]
-      @UI.identification           : [{ label: 'Cust.Ref.Date.', position: 1100 }]
-      CUSTRdt                      : abap.dats;
-//      abap.char(10);
+      @UI.lineItem                 : [{ label: 'Cust.Ref.Date.', position: 1310, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Cust.Ref.Date.', position: 1310 }]
+      CUSTRdt                      : abap.char(10);
 
-      @UI.lineItem                 : [{ label: 'Note (Narration)', position: 1110, importance: #HIGH }]
-      @UI.identification           : [{ label: 'Note (Narration).', position: 1110 }]
+      @UI.lineItem                 : [{ label: 'Note (Narration)', position: 1320, importance: #HIGH }]
+      @UI.identification           : [{ label: 'Note (Narration).', position: 1320 }]
       note                         : abap.char(50);
       
 //      @UI.lineItem                 : [{ label: 'Fright INR', position: 1330, importance: #HIGH }]
@@ -520,59 +513,42 @@ define custom entity ZCE_SALES_REGISTER_NEW
 ////      @Semantics.amount.currencyCode : 'currency'
 //      f1                           : abap.char(50);
       
-      @UI.lineItem                 : [{label: 'Insurance INR', position: 1120 ,importance: #HIGH }]
-      @UI.identification           : [{ label: 'Insurance INR', position: 1120 }]
-//      @Semantics.amount.currencyCode : 'currency'
-       @Semantics.amount.currencyCode : 'companycodecurrency'
+      @UI.lineItem                 : [{label: 'Insurance INR', position: 1340 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Insurance INR', position: 1340 }]
+      @Semantics.amount.currencyCode : 'currency'
       i1                    : abap.curr(10,2);
       
-      
-      @UI.lineItem                 : [{label: 'Insurance USD', position: 1130 ,importance: #HIGH }]
-      @UI.identification           : [{ label: 'Insurance USD', position: 1130 }]
-//      @Semantics.amount.currencyCode : 'currency'
-       @Semantics.amount.currencyCode : 'companycodecurrency'
+      @UI.lineItem                 : [{label: 'Insurance USD', position: 1350 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Insurance USD', position: 1350 }]
+      @Semantics.amount.currencyCode : 'currency'
       i2                    : abap.curr(10,2);
 
-      @UI.lineItem                 : [{label: 'Freight INR', position: 1140 ,importance: #HIGH }]
-      @UI.identification           : [{ label: 'Freight INR', position: 1140 }]
-//      @Semantics.amount.currencyCode : 'currency'
-     @Semantics.amount.currencyCode : 'companycodecurrency' 
+      @UI.lineItem                 : [{label: 'Freight INR', position: 1360 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Freight INR', position: 1360 }]
+      @Semantics.amount.currencyCode : 'currency'
       FR1                    : abap.curr(10,2);
       
-      @UI.lineItem                 : [{label: 'Freight USD', position: 1150 ,importance: #HIGH }]
-      @UI.identification           : [{ label: 'Freight USD', position: 1150 }]
-//      @Semantics.amount.currencyCode : 'currency'
-      @Semantics.amount.currencyCode : 'companycodecurrency'
+      @UI.lineItem                 : [{label: 'Freight USD', position: 1370 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Freight USD', position: 1370 }]
+      @Semantics.amount.currencyCode : 'currency'
       FR2                    : abap.curr(10,2);
       
-      @UI.lineItem                 : [{label: 'Commission INR', position: 1160 ,importance: #HIGH }]
-      @UI.identification           : [{ label: 'Commission INR', position: 1160 }]
-//      @Semantics.amount.currencyCode : 'currency'
-      @Semantics.amount.currencyCode : 'companycodecurrency'
+      @UI.lineItem                 : [{label: 'Commission INR', position: 1380 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Commission INR', position: 1380 }]
+      @Semantics.amount.currencyCode : 'currency'
       C1                    : abap.curr(10,2);
       
-      @UI.lineItem                 : [{label: 'Commission USD', position: 1170 ,importance: #HIGH }]
-      @UI.identification           : [{ label: 'Commission USD', position: 1170 }]
-//      @Semantics.amount.currencyCode : 'currency'
-      @Semantics.amount.currencyCode : 'companycodecurrency'
+      @UI.lineItem                 : [{label: 'Commission USD', position: 1390 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Commission USD', position: 1390 }]
+      @Semantics.amount.currencyCode : 'currency'
       C2                    : abap.curr(10,2);
 
-      @UI.lineItem                 : [{label: 'Material Division ', position: 1180 ,importance: #HIGH }]
-      @UI.identification           : [{ label: 'Material Division ', position: 1180 }]
+      @UI.lineItem                 : [{label: 'Material Division ', position: 1400 ,importance: #HIGH }]
+      @UI.identification           : [{ label: 'Material Division ', position: 1400 }]
 //      @Semantics.amount.currencyCode : 'currency'
       division1                    : abap.char(2);
-      
-      @UI.lineItem                 : [{ label: 'Discount in USD', position: 1190, importance: #HIGH }]
-      @UI.identification           : [{ label: 'Discount in USD', position: 1190 }]
-//      @Semantics.amount.currencyCode : 'currency'
-       @Semantics.amount.currencyCode : 'companycodecurrency'  
-      disinr                     : abap.curr(10,2);
-//      "abap.curr(16,2);
-
-//      @UI.lineItem                 : [{ label: 'Discount Per Doc INR', position: 940, importance: #HIGH }]
-//      @UI.identification           : [{ label: 'Discount Per Doc INR', position: 940 }]
-//      @Semantics.amount.currencyCode : 'currency'
-//      disperinr                 : abap.curr(16,2);
 
 
+    
 }
+
